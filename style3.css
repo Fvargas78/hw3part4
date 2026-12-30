@@ -1,89 +1,313 @@
-html{
-    width: 100%;
-    overflow-y: scroll;
-    background-color: white;
-  }
+
+/* Color variables */
+
+:root {
+    --navy: #10243b;
+    --teal: #0f766e;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #334155;
+}
+
+/* Global styles */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: lightsalmon;
-  }
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-a {
-   font-weight:bold;
-    text-decoration: none;
-    color: blue;
-    font-family: "candara", Helvetica, Arial;
-  }
-h1, h3 {
-    text-align:center;
-    font-family: "candara", Helvetica, Arial;
-    color: black;
-    margin-top: 3%;
-    letter-spacing:5px;
-  }
-  
- .nav {
-    overflow: hidden;
-    background-color: #333;
+/* Header */
+
+header {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+header p {
+    color: #99f6e4;
+    margin-bottom: 0;
+}
+
+/* Navigation */
+
+nav {
     display: flex;
     justify-content: center;
-   }
-
-li {
-    list-style: none;
-    float: left;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #1d3854;
+    padding: 12px;
 }
 
-.nav li a {
-    padding: 14px 16px;
-    display: inline-block;
-    font-family: "Roboto", sans-serif;
-    color: #ffffff;
+nav a {
+    color: var(--white);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    border-radius: 6px;
 }
 
-.nav li a:hover {
-    background-color: #ffffff;
-    color: #006bb3;
+nav a:hover {
+    background-color: var(--teal);
 }
 
-  .parts {
-    list-style-type: none;
-    padding: 2px;
-    overflow: hidden;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;
+    flex: 1;
 }
 
-.parts li a {
-    padding: 10px;
-    display: inline-block;
-    font-family: "Roboto", sans-serif;
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
+/* Scoreboard */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
+.stat-card {
+    background-color: var(--white);
+    padding: 20px 10px;
+    border-radius: 12px;
+    border-bottom: 3px solid var(--teal);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
 
-  table {
-    width: 80%;
-    border-collapse: collapse;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 3%;
-  }
-  
-  td {
-    text-decoration: none;
-    color: black;
-    font-family: "candara", Helvetica, Arial;
-    padding: 1%;
+.stat-label {
+    display: block;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--teal);
+    font-size: 2.2rem;
+    margin-top: 8px;
+}
+
+/* Quiz card */
+
+.quiz-card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    border-top: 4px solid var(--teal);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.quiz-card h2 {
+    color: var(--navy);
+    text-align: center;
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+/* Multiplication question */
+
+.question {
+    background-color: #f1f5f9;
+    color: var(--navy);
+    font-size: 3.5rem;
     font-weight: bold;
-  } 
-  
-  footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+/* Answer field */
+
+.form-group {
     display: flex;
-    margin-bottom: 3%;
-    justify-content: center;
-  }
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--navy);
+}
+
+input::placeholder {
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: 2px solid var(--teal);
+    border-color: var(--teal);
+}
+
+/* Buttons */
+
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn {
+    background-color: var(--teal);
+    color: var(--white);
+}
+
+.btn:hover:not(:disabled) {
+    background-color: var(--navy);
+}
+
+.btn-secondary {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--teal);
+}
+
+/* Disabled buttons */
+
+button:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #d97706;
+    outline-offset: 4px;
+}
+
+/* Answer feedback */
+
+.feedback {
+    background-color: #e6f4f1;
+    color: var(--teal);
+    text-align: center;
+    font-weight: bold;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 25px;
+    border-left: 4px solid var(--teal);
+}
+
+/* Restart button */
+
+.btn-restart {
+    width: 100%;
+    margin-top: 20px;
+    background-color: transparent;
+    color: var(--navy);
+    border: 1px solid #cbd5e1;
+}
+
+.btn-restart:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .scoreboard {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 15px 5px;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .stat-card strong {
+        font-size: 1.5rem;
+    }
+
+    .quiz-card {
+        padding: 22px;
+    }
+
+    .question {
+        font-size: 2.5rem;
+    }
+
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    button {
+        transition: none;
+    }
+
+}
