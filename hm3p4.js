@@ -1,58 +1,114 @@
-window.onload = math_problem;
-$(".tooltip").tooltip();
 
-function math_problem() {
-    /* Generate random integers for the math problem */
-    let integer1, integer2;
+// Multiplication Quiz
+
+let integer1;
+let integer2;
+
+let score = 0;
+let attempts = 0;
+let answered = false;
+
+// Generate a random multiplication problem
+
+function generateQuestion() {
 
     integer1 = Math.floor(Math.random() * 10);
     integer2 = Math.floor(Math.random() * 10);
 
+    answered = false;
+
     document.getElementById("integer1").textContent = integer1;
     document.getElementById("integer2").textContent = integer2;
-}
 
-$(document).ready(function() {
-    /* Setup validation */
-    $("#answer_form").validate({
-        rules:
-            {
-                answer: {required: true, number: true},
-            },
-    });
-})
-
-function process() {
-    /* Checking validation */
-    if ($("#answer_form").valid()) {
-        let answer, integer1, integer2;
-
-        answer = parseInt(document.getElementById("answer").value);
-        integer1 = parseInt(document.getElementById("integer1").textContent);
-        integer2 = parseInt(document.getElementById("integer2").textContent);
-
-        /*Check if input correctly solves the problem*/
-        if (isCorrect(answer, integer1, integer2)) {
-            document.getElementById("comment").textContent = "Good Job!";
-
-            /*Delays the confirm box by 1 second*/
-            setTimeout(function() {
-                if (confirm("Do you want to try another problem?")) {
-                    location.reload()
-                }
-            }, 1000);
-        }
-        else {
-            document.getElementById("comment").textContent = "No. Please try again.";
-            reset();
-        }
-    }
-}
-
-function isCorrect(answer, integer1, integer2) {
-    return answer === (integer1 * integer2);
-}
-
-function reset() {
     document.getElementById("answer").value = "";
+    document.getElementById("comment").textContent = "Enter your answer.";
+
+    document.getElementById("check-button").disabled = false;
+    document.getElementById("next-button").disabled = true;
+
+    document.getElementById("answer").focus();
 }
+
+// Check the student's answer
+
+function checkAnswer() {
+
+    if (answered) {
+        return;
+    }
+
+    const input = document.getElementById("answer").value;
+    const comment = document.getElementById("comment");
+
+    // Validate input
+
+    if (input.trim() === "" ||
+        !Number.isInteger(Number(input)) ||
+        Number(input) < 0) {
+
+        comment.textContent = "Please enter a valid whole number.";
+        return;
+    }
+
+    const answer = Number(input);
+
+    attempts++;
+
+    if (isCorrect(answer, integer1, integer2)) {
+
+        score++;
+        answered = true;
+
+        comment.textContent = "Excellent! Correct answer.";
+
+        document.getElementById("check-button").disabled = true;
+        document.getElementById("next-button").disabled = false;
+
+    } else {
+
+        comment.textContent = "Not quite. Try again!";
+        document.getElementById("answer").value = "";
+        document.getElementById("answer").focus();
+
+    }
+
+    updateScore();
+}
+
+// Verify multiplication
+
+function isCorrect(answer, num1, num2) {
+
+    return answer === num1 * num2;
+
+}
+
+// Update score and accuracy
+
+function updateScore() {
+
+    const accuracy = attempts === 0
+        ? 0
+        : Math.round((score / attempts) * 100);
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("attempts").textContent = attempts;
+    document.getElementById("accuracy").textContent = `${accuracy}%`;
+
+}
+
+// Restart the game
+
+function restartQuiz() {
+
+    score = 0;
+    attempts = 0;
+
+    updateScore();
+    generateQuestion();
+
+}
+
+// Initialize the quiz
+
+document.addEventListener("DOMContentLoaded", restartQuiz);
